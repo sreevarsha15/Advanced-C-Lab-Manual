@@ -10,11 +10,39 @@ Algorithm:
  
 Program:
 
-//type your code here
+ ```
+struct Node{
+    float data; 
+    struct Node *next;
+}*head;
+
+void search(float data)
+{
+    struct Node *ptr;
+    float item=data;
+    int flag,i=0;
+    ptr=head;
+    if(ptr==NULL){
+        printf("The List is empty.\n");
+    }else{
+        while(ptr!=NULL){
+            if(ptr->data==item){
+                printf("item %.0f found at location %d",item,i+1);
+                flag=0;
+            }i++;
+            ptr=ptr->next;
+        }
+        if(flag!=0){
+            printf("Item not found");
+        }
+    } 
+}
+```
 
 Output:
 
-//paste your output here
+<img width="827" height="551" alt="image" src="https://github.com/user-attachments/assets/a10bc985-07c6-4121-95b1-9ae13b2b2721" />
+
 
 
 
@@ -34,11 +62,38 @@ Algorithm:
  
 Program:
 
-//type your code here
+```
+struct Node{
+    int data; 
+    struct Node *next;
+}*head;
+
+
+void insert(int data)
+{
+    struct Node *ptr,*temp;
+    ptr=(struct Node*)malloc(sizeof(struct Node));
+    if (head==NULL){
+        head=ptr;
+        head->data=data;
+        ptr->next=NULL;
+        return;
+    }
+    temp=head;
+    while(temp->next!=NULL){
+        temp=temp->next;
+    }
+    ptr->data=data;
+    ptr->next=NULL;
+    temp->next=ptr;
+    
+}
+```
 
 Output:
 
-//paste your output here
+<img width="825" height="549" alt="image" src="https://github.com/user-attachments/assets/f18b50bc-02aa-4106-a679-4f1363f943f0" />
+
 
  
 Result:
@@ -58,11 +113,28 @@ Algorithm:
  
 Program:
 
-//type your code here
+```
+struct Node
+{
+    struct Node *prev;
+    struct Node *next;
+    char data;
+}*head;
+
+void display()
+{
+    struct Node *ptr;
+    ptr=head;
+    while(ptr!=NULL){
+        printf("%c\n",ptr->data);
+        ptr=ptr->next;
+    }
+}
+```
 
 Output:
 
-//paste your output here
+<img width="832" height="489" alt="image" src="https://github.com/user-attachments/assets/4dc6c982-760a-4681-859b-80693f70f79c" />
 
 
 Result:
@@ -83,11 +155,44 @@ Algorithm:
  
 Program:
 
-//type your code here
+```
+struct Node
+{
+    struct Node *prev;
+    struct Node *next;
+    int data;
+}*head;
+
+void insert(int data)
+{
+    struct Node *ptr,*temp;
+    ptr=(struct Node *)malloc(sizeof(ptr));
+    if(ptr==NULL){
+        printf("UNDERFLOW\n");
+    }else{
+        ptr->data=data;
+        if(head==NULL){
+            
+            ptr->next=NULL;
+            ptr->prev=NULL;
+            head=ptr;
+        }else{
+            temp=head;
+            while(temp->next!=NULL){
+                temp=temp->next;
+            }
+            temp->next=ptr;
+            ptr->prev=temp;
+            ptr->next=NULL;
+        }
+    }
+}
+```
 
 Output:
 
-//paste your output here
+<img width="813" height="533" alt="image" src="https://github.com/user-attachments/assets/5be0ed30-fa9a-4663-ab45-3bcd8c774e73" />
+
 
 
 Result:
@@ -125,11 +230,31 @@ o	If the element is not found in any node, print a message indicating the elemen
 
 Program:
 
-//type your code here
+```
+struct Node{
+    char data; 
+    struct Node *next;
+}*head;
+void delete()
+{
+    struct Node *ptr;
+    ptr=head;
+    if(ptr==NULL)
+    {
+        printf("List is empty");
+    }else{
+        ptr=head;
+        head=ptr->next;
+        free(ptr);
+        printf("Node deleted from the begining ...\n");
+    }
+}
+```
 
 Output:
 
-//paste your output here
+<img width="1154" height="696" alt="image" src="https://github.com/user-attachments/assets/5ca54d28-4a3b-4dbe-931f-2cf2e526ce96" />
+
 
 
 
