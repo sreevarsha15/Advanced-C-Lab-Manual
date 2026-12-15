@@ -15,16 +15,40 @@ Algorithm:
 4.	Exit the program.
  
 Program:
+```
+#include <stdio.h>
 
-//type your code here
+int main() {
+    int n;
+    scanf("%d", &n);
 
+    if (n >= 71 && n <= 79) {
+        switch (n) {
+            case 71: printf("seventy one\n"); break;
+            case 72: printf("seventy two\n"); break;
+            case 73: printf("seventy three\n"); break;
+            case 74: printf("seventy four\n"); break;
+            case 75: printf("seventy five\n"); break;
+            case 76: printf("seventy six\n"); break;
+            case 77: printf("seventy seven\n"); break;
+            case 78: printf("seventy eight\n"); break;
+            case 79: printf("seventy nine\n"); break;
+        }
+    } 
+    else if (n > 79) {
+        printf("Greater than 79\n");
+    }
 
+    return 0;
+}
 
+```
 
 Output:
 
 
-//paste your output here
+<img width="652" height="298" alt="image" src="https://github.com/user-attachments/assets/f4af31cd-4fff-445c-9bc7-5fd04ce0404d" />
+
 
 
 
@@ -46,16 +70,31 @@ Algorithm:
 6.	End
  
 Program:
+```
+#include <stdio.h>
+#include <string.h>
 
-//type your code here
-
-
-
-
+int main() {
+    char str[1000];   
+    int freq[10] = {0}; 
+    scanf("%s", str);
+    for(int i = 0; str[i] != '\0'; i++) {
+        if(str[i] >= '0' && str[i] <= '9') {
+            freq[str[i] - '0']++;
+        }
+    }
+    for(int i = 0; i < 10; i++) {
+        printf("%d ", freq[i]);
+    }
+    
+    return 0;
+}
+```
 Output:
 
 
-//paste your output here
+<img width="1169" height="298" alt="image" src="https://github.com/user-attachments/assets/6b5903e6-75af-49db-a1b3-de4b22a36884" />
+
 
 
 
@@ -83,19 +122,54 @@ Free the memory allocated for each string in s Free the memory allocated for s
 7.	End
  
 Program:
+```
+#include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
 
-//type your code here
+#define MAX 10
+#define LEN 100
 
+void swap(char arr[MAX][LEN], int i, int j) {
+    char temp[LEN];
+    strcpy(temp, arr[i]);
+    strcpy(arr[i], arr[j]);
+    strcpy(arr[j], temp);
+}
 
+int next_permutation(char arr[MAX][LEN], int n) {
+    int i = n - 2;
+    while (i >= 0 && strcmp(arr[i], arr[i + 1]) >= 0) i--;
+    if (i < 0) return 0;
+    int j = n - 1;
+    while (strcmp(arr[i], arr[j]) >= 0) j--;
+    swap(arr, i, j);
+    int left = i + 1, right = n - 1;
+    while (left < right) swap(arr, left++, right--);
+    return 1;
+}
 
+int cmp(const void *a, const void *b) {
+    return strcmp((char *)a, (char *)b);
+}
 
+int main() {
+    int n;
+    scanf("%d", &n);
+    char arr[MAX][LEN];
+    for (int i = 0; i < n; i++) scanf("%s", arr[i]);
+    qsort(arr, n, LEN, cmp);
+    do {
+        for (int i = 0; i < n; i++) printf("%s ", arr[i]);
+        printf("\n");
+    } while (next_permutation(arr, n));
+    return 0;
+}
+
+```
 Output:
 
-
-//paste your output here
-
-
-
+<img width="1163" height="456" alt="image" src="https://github.com/user-attachments/assets/87a13e5c-29e8-4ab5-a0cf-f50bcd2f3785" />
 
 
 
@@ -116,17 +190,28 @@ Algorithm:
 7.	End
  
 Program:
-
-//type your code here
-
-
-
-
+```
+#include<stdio.h>
+int main()
+{
+    int n;
+    scanf("%d", &n);
+    int size=2*n-1;
+    for(int i=0;i<size;i++){
+        for(int j=0;j<size;j++){
+            int value = n - (i < j ? (i < size - j - 1 ? i : size - j - 1) : (j < size - i - 1 ? j : size - i - 1));
+             printf("%d ", value);
+        }
+        printf("\n");
+    }
+    return 0;
+}
+```
 Output:
 
 
-//paste your output here
 
+<img width="1167" height="755" alt="image" src="https://github.com/user-attachments/assets/e991e94f-ce5e-4800-ab7d-d5706e1a49fe" />
 
 
 
@@ -155,17 +240,25 @@ o	Call the square() function and display the result.
 5.	End.
 
 Program:
-
-//type your code here
-
-
-
-
+```
+#include <stdio.h>
+void square();
+int main(){
+    square();
+    return 0;
+}
+void square(){
+    int a;
+    scanf("%d",&a);
+    float ans = a*a;
+    printf("The square of %d is : %.2f",a,ans);
+}
+```
 Output:
 
 
-//paste your output here
 
+<img width="938" height="301" alt="image" src="https://github.com/user-attachments/assets/0225b006-6eff-45b0-b7ea-72290ebf66e8" />
 
 
 
