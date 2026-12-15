@@ -266,6 +266,7 @@ int main()
 }
 ```
 Output:
+
 <img width="631" height="443" alt="image" src="https://github.com/user-attachments/assets/7467bd00-f6de-41c9-b16d-de1f22455a7a" />
 
 
